@@ -1,0 +1,1908 @@
+[
+ {
+  "code": "AL",
+  "name": "Albania",
+  "region": "Europe",
+  "cities": [
+   {
+    "name": "Tirana",
+    "latitude": 41.3275,
+    "longitude": 19.8187
+   }
+  ]
+ },
+ {
+  "code": "DZ",
+  "name": "Algeria",
+  "region": "Africa & Middle East",
+  "cities": [
+   {
+    "name": "Algiers",
+    "latitude": 36.7538,
+    "longitude": 3.0588
+   }
+  ]
+ },
+ {
+  "code": "AD",
+  "name": "Andorra",
+  "region": "Europe",
+  "cities": [
+   {
+    "name": "Andorra la Vella",
+    "latitude": 42.5063,
+    "longitude": 1.5218
+   }
+  ]
+ },
+ {
+  "code": "AO",
+  "name": "Angola",
+  "region": "Africa & Middle East",
+  "cities": [
+   {
+    "name": "Luanda",
+    "latitude": -8.839,
+    "longitude": 13.2894
+   }
+  ]
+ },
+ {
+  "code": "AR",
+  "name": "Argentina",
+  "region": "Americas",
+  "cities": [
+   {
+    "name": "Buenos Aires",
+    "latitude": -34.6037,
+    "longitude": -58.3816
+   }
+  ]
+ },
+ {
+  "code": "AM",
+  "name": "Armenia",
+  "region": "Africa & Middle East",
+  "cities": [
+   {
+    "name": "Yerevan",
+    "latitude": 40.1792,
+    "longitude": 44.4991
+   }
+  ]
+ },
+ {
+  "code": "AU",
+  "name": "Australia",
+  "region": "Asia Pacific",
+  "cities": [
+   {
+    "name": "Sydney",
+    "latitude": -33.8688,
+    "longitude": 151.2093
+   },
+   {
+    "name": "Melbourne",
+    "latitude": -37.8136,
+    "longitude": 144.9631
+   },
+   {
+    "name": "Brisbane",
+    "latitude": -27.4698,
+    "longitude": 153.0251
+   },
+   {
+    "name": "Perth",
+    "latitude": -31.9505,
+    "longitude": 115.8605
+   },
+   {
+    "name": "Adelaide",
+    "latitude": -34.9285,
+    "longitude": 138.6007
+   }
+  ]
+ },
+ {
+  "code": "AT",
+  "name": "Austria",
+  "region": "Europe",
+  "cities": [
+   {
+    "name": "Vienna",
+    "latitude": 48.2082,
+    "longitude": 16.3738
+   },
+   {
+    "name": "Salzburg",
+    "latitude": 47.8095,
+    "longitude": 13.055
+   }
+  ]
+ },
+ {
+  "code": "AZ",
+  "name": "Azerbaijan",
+  "region": "Africa & Middle East",
+  "cities": [
+   {
+    "name": "Baku",
+    "latitude": 40.4093,
+    "longitude": 49.8671
+   }
+  ]
+ },
+ {
+  "code": "BS",
+  "name": "Bahamas",
+  "region": "Americas",
+  "cities": [
+   {
+    "name": "Nassau",
+    "latitude": 25.0443,
+    "longitude": -77.3504
+   }
+  ]
+ },
+ {
+  "code": "BH",
+  "name": "Bahrain",
+  "region": "Africa & Middle East",
+  "cities": [
+   {
+    "name": "Manama",
+    "latitude": 26.2235,
+    "longitude": 50.5876
+   }
+  ]
+ },
+ {
+  "code": "BD",
+  "name": "Bangladesh",
+  "region": "Asia Pacific",
+  "cities": [
+   {
+    "name": "Dhaka",
+    "latitude": 23.8103,
+    "longitude": 90.4125
+   }
+  ]
+ },
+ {
+  "code": "BE",
+  "name": "Belgium",
+  "region": "Europe",
+  "cities": [
+   {
+    "name": "Brussels",
+    "latitude": 50.8503,
+    "longitude": 4.3517
+   },
+   {
+    "name": "Antwerp",
+    "latitude": 51.2194,
+    "longitude": 4.4025
+   }
+  ]
+ },
+ {
+  "code": "BZ",
+  "name": "Belize",
+  "region": "Americas",
+  "cities": [
+   {
+    "name": "Belmopan",
+    "latitude": 17.251,
+    "longitude": -88.759
+   }
+  ]
+ },
+ {
+  "code": "BM",
+  "name": "Bermuda",
+  "region": "Americas",
+  "cities": [
+   {
+    "name": "Hamilton",
+    "latitude": 32.2949,
+    "longitude": -64.7814
+   }
+  ]
+ },
+ {
+  "code": "BO",
+  "name": "Bolivia",
+  "region": "Americas",
+  "cities": [
+   {
+    "name": "La Paz",
+    "latitude": -16.4897,
+    "longitude": -68.1193
+   }
+  ]
+ },
+ {
+  "code": "BA",
+  "name": "Bosnia and Herzegovina",
+  "region": "Europe",
+  "cities": [
+   {
+    "name": "Sarajevo",
+    "latitude": 43.8563,
+    "longitude": 18.4131
+   }
+  ]
+ },
+ {
+  "code": "BW",
+  "name": "Botswana",
+  "region": "Africa & Middle East",
+  "cities": [
+   {
+    "name": "Gaborone",
+    "latitude": -24.6282,
+    "longitude": 25.9231
+   }
+  ]
+ },
+ {
+  "code": "BR",
+  "name": "Brazil",
+  "region": "Americas",
+  "cities": [
+   {
+    "name": "São Paulo",
+    "latitude": -23.5505,
+    "longitude": -46.6333
+   },
+   {
+    "name": "Rio de Janeiro",
+    "latitude": -22.9068,
+    "longitude": -43.1729
+   },
+   {
+    "name": "Brasília",
+    "latitude": -15.7975,
+    "longitude": -47.8919
+   }
+  ]
+ },
+ {
+  "code": "BG",
+  "name": "Bulgaria",
+  "region": "Europe",
+  "cities": [
+   {
+    "name": "Sofia",
+    "latitude": 42.6977,
+    "longitude": 23.3219
+   }
+  ]
+ },
+ {
+  "code": "KH",
+  "name": "Cambodia",
+  "region": "Asia Pacific",
+  "cities": [
+   {
+    "name": "Phnom Penh",
+    "latitude": 11.5564,
+    "longitude": 104.9282
+   }
+  ]
+ },
+ {
+  "code": "CM",
+  "name": "Cameroon",
+  "region": "Africa & Middle East",
+  "cities": [
+   {
+    "name": "Yaoundé",
+    "latitude": 3.848,
+    "longitude": 11.5021
+   }
+  ]
+ },
+ {
+  "code": "CA",
+  "name": "Canada",
+  "region": "Americas",
+  "cities": [
+   {
+    "name": "Toronto",
+    "latitude": 43.6532,
+    "longitude": -79.3832
+   },
+   {
+    "name": "Montreal",
+    "latitude": 45.5017,
+    "longitude": -73.5673
+   },
+   {
+    "name": "Vancouver",
+    "latitude": 49.2827,
+    "longitude": -123.1207
+   },
+   {
+    "name": "Ottawa",
+    "latitude": 45.4215,
+    "longitude": -75.6972
+   },
+   {
+    "name": "Calgary",
+    "latitude": 51.0447,
+    "longitude": -114.0719
+   }
+  ]
+ },
+ {
+  "code": "KY",
+  "name": "Cayman Islands",
+  "region": "Americas",
+  "cities": [
+   {
+    "name": "George Town",
+    "latitude": 19.2869,
+    "longitude": -81.3674
+   }
+  ]
+ },
+ {
+  "code": "CL",
+  "name": "Chile",
+  "region": "Americas",
+  "cities": [
+   {
+    "name": "Santiago",
+    "latitude": -33.4489,
+    "longitude": -70.6693
+   }
+  ]
+ },
+ {
+  "code": "CN",
+  "name": "China",
+  "region": "Asia Pacific",
+  "cities": [
+   {
+    "name": "Beijing",
+    "latitude": 39.9042,
+    "longitude": 116.4074
+   },
+   {
+    "name": "Shanghai",
+    "latitude": 31.2304,
+    "longitude": 121.4737
+   }
+  ]
+ },
+ {
+  "code": "CO",
+  "name": "Colombia",
+  "region": "Americas",
+  "cities": [
+   {
+    "name": "Bogotá",
+    "latitude": 4.711,
+    "longitude": -74.0721
+   },
+   {
+    "name": "Medellín",
+    "latitude": 6.2442,
+    "longitude": -75.5812
+   }
+  ]
+ },
+ {
+  "code": "CR",
+  "name": "Costa Rica",
+  "region": "Americas",
+  "cities": [
+   {
+    "name": "San José",
+    "latitude": 9.9281,
+    "longitude": -84.0907
+   }
+  ]
+ },
+ {
+  "code": "HR",
+  "name": "Croatia",
+  "region": "Europe",
+  "cities": [
+   {
+    "name": "Zagreb",
+    "latitude": 45.815,
+    "longitude": 15.9819
+   },
+   {
+    "name": "Split",
+    "latitude": 43.5081,
+    "longitude": 16.4402
+   }
+  ]
+ },
+ {
+  "code": "CY",
+  "name": "Cyprus",
+  "region": "Europe",
+  "cities": [
+   {
+    "name": "Nicosia",
+    "latitude": 35.1725,
+    "longitude": 33.365
+   },
+   {
+    "name": "Limassol",
+    "latitude": 34.6841,
+    "longitude": 33.0379
+   }
+  ]
+ },
+ {
+  "code": "CZ",
+  "name": "Czechia",
+  "region": "Europe",
+  "cities": [
+   {
+    "name": "Prague",
+    "latitude": 50.0755,
+    "longitude": 14.4378
+   },
+   {
+    "name": "Brno",
+    "latitude": 49.1951,
+    "longitude": 16.6068
+   }
+  ]
+ },
+ {
+  "code": "CI",
+  "name": "Côte d'Ivoire",
+  "region": "Africa & Middle East",
+  "cities": [
+   {
+    "name": "Abidjan",
+    "latitude": 5.36,
+    "longitude": -4.0083
+   }
+  ]
+ },
+ {
+  "code": "DK",
+  "name": "Denmark",
+  "region": "Europe",
+  "cities": [
+   {
+    "name": "Copenhagen",
+    "latitude": 55.6761,
+    "longitude": 12.5683
+   }
+  ]
+ },
+ {
+  "code": "DO",
+  "name": "Dominican Republic",
+  "region": "Americas",
+  "cities": [
+   {
+    "name": "Santo Domingo",
+    "latitude": 18.4861,
+    "longitude": -69.9312
+   }
+  ]
+ },
+ {
+  "code": "EC",
+  "name": "Ecuador",
+  "region": "Americas",
+  "cities": [
+   {
+    "name": "Quito",
+    "latitude": -0.1807,
+    "longitude": -78.4678
+   }
+  ]
+ },
+ {
+  "code": "EG",
+  "name": "Egypt",
+  "region": "Africa & Middle East",
+  "cities": [
+   {
+    "name": "Cairo",
+    "latitude": 30.0444,
+    "longitude": 31.2357
+   }
+  ]
+ },
+ {
+  "code": "SV",
+  "name": "El Salvador",
+  "region": "Americas",
+  "cities": [
+   {
+    "name": "San Salvador",
+    "latitude": 13.6929,
+    "longitude": -89.2182
+   }
+  ]
+ },
+ {
+  "code": "EE",
+  "name": "Estonia",
+  "region": "Europe",
+  "cities": [
+   {
+    "name": "Tallinn",
+    "latitude": 59.437,
+    "longitude": 24.7536
+   }
+  ]
+ },
+ {
+  "code": "ET",
+  "name": "Ethiopia",
+  "region": "Africa & Middle East",
+  "cities": [
+   {
+    "name": "Addis Ababa",
+    "latitude": 9.0054,
+    "longitude": 38.7636
+   }
+  ]
+ },
+ {
+  "code": "FJ",
+  "name": "Fiji",
+  "region": "Asia Pacific",
+  "cities": [
+   {
+    "name": "Suva",
+    "latitude": -18.1416,
+    "longitude": 178.4419
+   }
+  ]
+ },
+ {
+  "code": "FI",
+  "name": "Finland",
+  "region": "Europe",
+  "cities": [
+   {
+    "name": "Helsinki",
+    "latitude": 60.1699,
+    "longitude": 24.9384
+   }
+  ]
+ },
+ {
+  "code": "FR",
+  "name": "France",
+  "region": "Europe",
+  "cities": [
+   {
+    "name": "Paris",
+    "latitude": 48.8566,
+    "longitude": 2.3522
+   },
+   {
+    "name": "Marseille",
+    "latitude": 43.2965,
+    "longitude": 5.3698
+   },
+   {
+    "name": "Lyon",
+    "latitude": 45.764,
+    "longitude": 4.8357
+   },
+   {
+    "name": "Nice",
+    "latitude": 43.7102,
+    "longitude": 7.262
+   }
+  ]
+ },
+ {
+  "code": "GE",
+  "name": "Georgia",
+  "region": "Europe",
+  "cities": [
+   {
+    "name": "Tbilisi",
+    "latitude": 41.7151,
+    "longitude": 44.8271
+   }
+  ]
+ },
+ {
+  "code": "DE",
+  "name": "Germany",
+  "region": "Europe",
+  "cities": [
+   {
+    "name": "Berlin",
+    "latitude": 52.52,
+    "longitude": 13.405
+   },
+   {
+    "name": "Frankfurt",
+    "latitude": 50.1109,
+    "longitude": 8.6821
+   },
+   {
+    "name": "Munich",
+    "latitude": 48.1351,
+    "longitude": 11.582
+   },
+   {
+    "name": "Hamburg",
+    "latitude": 53.5511,
+    "longitude": 9.9937
+   }
+  ]
+ },
+ {
+  "code": "GH",
+  "name": "Ghana",
+  "region": "Africa & Middle East",
+  "cities": [
+   {
+    "name": "Accra",
+    "latitude": 5.6037,
+    "longitude": -0.187
+   }
+  ]
+ },
+ {
+  "code": "GR",
+  "name": "Greece",
+  "region": "Europe",
+  "cities": [
+   {
+    "name": "Athens",
+    "latitude": 37.9838,
+    "longitude": 23.7275
+   },
+   {
+    "name": "Thessaloniki",
+    "latitude": 40.6401,
+    "longitude": 22.9444
+   }
+  ]
+ },
+ {
+  "code": "GT",
+  "name": "Guatemala",
+  "region": "Americas",
+  "cities": [
+   {
+    "name": "Guatemala City",
+    "latitude": 14.6349,
+    "longitude": -90.5069
+   }
+  ]
+ },
+ {
+  "code": "HN",
+  "name": "Honduras",
+  "region": "Americas",
+  "cities": [
+   {
+    "name": "Tegucigalpa",
+    "latitude": 14.0723,
+    "longitude": -87.1921
+   }
+  ]
+ },
+ {
+  "code": "HK",
+  "name": "Hong Kong",
+  "region": "Asia Pacific",
+  "cities": [
+   {
+    "name": "Hong Kong",
+    "latitude": 22.2793,
+    "longitude": 114.1628
+   }
+  ]
+ },
+ {
+  "code": "HU",
+  "name": "Hungary",
+  "region": "Europe",
+  "cities": [
+   {
+    "name": "Budapest",
+    "latitude": 47.4979,
+    "longitude": 19.0402
+   },
+   {
+    "name": "Debrecen",
+    "latitude": 47.5316,
+    "longitude": 21.6273
+   }
+  ]
+ },
+ {
+  "code": "IS",
+  "name": "Iceland",
+  "region": "Europe",
+  "cities": [
+   {
+    "name": "Reykjavik",
+    "latitude": 64.1466,
+    "longitude": -21.9426
+   }
+  ]
+ },
+ {
+  "code": "IN",
+  "name": "India",
+  "region": "Asia Pacific",
+  "cities": [
+   {
+    "name": "New Delhi",
+    "latitude": 28.6139,
+    "longitude": 77.209
+   },
+   {
+    "name": "Mumbai",
+    "latitude": 19.076,
+    "longitude": 72.8777
+   },
+   {
+    "name": "Bengaluru",
+    "latitude": 12.9716,
+    "longitude": 77.5946
+   }
+  ]
+ },
+ {
+  "code": "ID",
+  "name": "Indonesia",
+  "region": "Asia Pacific",
+  "cities": [
+   {
+    "name": "Jakarta",
+    "latitude": -6.2088,
+    "longitude": 106.8456
+   },
+   {
+    "name": "Denpasar (Bali)",
+    "latitude": -8.65,
+    "longitude": 115.2167
+   }
+  ]
+ },
+ {
+  "code": "IE",
+  "name": "Ireland",
+  "region": "Europe",
+  "cities": [
+   {
+    "name": "Dublin",
+    "latitude": 53.3498,
+    "longitude": -6.2603
+   }
+  ]
+ },
+ {
+  "code": "IL",
+  "name": "Israel",
+  "region": "Africa & Middle East",
+  "cities": [
+   {
+    "name": "Tel Aviv",
+    "latitude": 32.0853,
+    "longitude": 34.7818
+   }
+  ]
+ },
+ {
+  "code": "IT",
+  "name": "Italy",
+  "region": "Europe",
+  "cities": [
+   {
+    "name": "Rome",
+    "latitude": 41.9028,
+    "longitude": 12.4964
+   },
+   {
+    "name": "Milan",
+    "latitude": 45.4642,
+    "longitude": 9.19
+   },
+   {
+    "name": "Naples",
+    "latitude": 40.8518,
+    "longitude": 14.2681
+   },
+   {
+    "name": "Palermo",
+    "latitude": 38.1157,
+    "longitude": 13.3615
+   }
+  ]
+ },
+ {
+  "code": "JM",
+  "name": "Jamaica",
+  "region": "Americas",
+  "cities": [
+   {
+    "name": "Kingston",
+    "latitude": 18.0179,
+    "longitude": -76.8099
+   }
+  ]
+ },
+ {
+  "code": "JP",
+  "name": "Japan",
+  "region": "Asia Pacific",
+  "cities": [
+   {
+    "name": "Tokyo",
+    "latitude": 35.6812,
+    "longitude": 139.7671
+   },
+   {
+    "name": "Osaka",
+    "latitude": 34.6937,
+    "longitude": 135.5023
+   },
+   {
+    "name": "Kyoto",
+    "latitude": 35.0116,
+    "longitude": 135.7681
+   }
+  ]
+ },
+ {
+  "code": "JO",
+  "name": "Jordan",
+  "region": "Africa & Middle East",
+  "cities": [
+   {
+    "name": "Amman",
+    "latitude": 31.9454,
+    "longitude": 35.9284
+   }
+  ]
+ },
+ {
+  "code": "KZ",
+  "name": "Kazakhstan",
+  "region": "Asia Pacific",
+  "cities": [
+   {
+    "name": "Astana",
+    "latitude": 51.1694,
+    "longitude": 71.4491
+   },
+   {
+    "name": "Almaty",
+    "latitude": 43.222,
+    "longitude": 76.8512
+   }
+  ]
+ },
+ {
+  "code": "KE",
+  "name": "Kenya",
+  "region": "Africa & Middle East",
+  "cities": [
+   {
+    "name": "Nairobi",
+    "latitude": -1.2921,
+    "longitude": 36.8219
+   }
+  ]
+ },
+ {
+  "code": "KW",
+  "name": "Kuwait",
+  "region": "Africa & Middle East",
+  "cities": [
+   {
+    "name": "Kuwait City",
+    "latitude": 29.3759,
+    "longitude": 47.9774
+   }
+  ]
+ },
+ {
+  "code": "LA",
+  "name": "Laos",
+  "region": "Asia Pacific",
+  "cities": [
+   {
+    "name": "Vientiane",
+    "latitude": 17.9757,
+    "longitude": 102.6331
+   }
+  ]
+ },
+ {
+  "code": "LV",
+  "name": "Latvia",
+  "region": "Europe",
+  "cities": [
+   {
+    "name": "Riga",
+    "latitude": 56.9496,
+    "longitude": 24.1052
+   }
+  ]
+ },
+ {
+  "code": "LB",
+  "name": "Lebanon",
+  "region": "Africa & Middle East",
+  "cities": [
+   {
+    "name": "Beirut",
+    "latitude": 33.8938,
+    "longitude": 35.5018
+   }
+  ]
+ },
+ {
+  "code": "LI",
+  "name": "Liechtenstein",
+  "region": "Europe",
+  "cities": [
+   {
+    "name": "Vaduz",
+    "latitude": 47.141,
+    "longitude": 9.5209
+   }
+  ]
+ },
+ {
+  "code": "LT",
+  "name": "Lithuania",
+  "region": "Europe",
+  "cities": [
+   {
+    "name": "Vilnius",
+    "latitude": 54.6872,
+    "longitude": 25.2797
+   }
+  ]
+ },
+ {
+  "code": "LU",
+  "name": "Luxembourg",
+  "region": "Europe",
+  "cities": [
+   {
+    "name": "Luxembourg",
+    "latitude": 49.6116,
+    "longitude": 6.1319
+   }
+  ]
+ },
+ {
+  "code": "MY",
+  "name": "Malaysia",
+  "region": "Asia Pacific",
+  "cities": [
+   {
+    "name": "Kuala Lumpur",
+    "latitude": 3.139,
+    "longitude": 101.6869
+   }
+  ]
+ },
+ {
+  "code": "MT",
+  "name": "Malta",
+  "region": "Europe",
+  "cities": [
+   {
+    "name": "Valletta",
+    "latitude": 35.8989,
+    "longitude": 14.5146
+   }
+  ]
+ },
+ {
+  "code": "MU",
+  "name": "Mauritius",
+  "region": "Africa & Middle East",
+  "cities": [
+   {
+    "name": "Port Louis",
+    "latitude": -20.1609,
+    "longitude": 57.5012
+   }
+  ]
+ },
+ {
+  "code": "MX",
+  "name": "Mexico",
+  "region": "Americas",
+  "cities": [
+   {
+    "name": "Mexico City",
+    "latitude": 19.4326,
+    "longitude": -99.1332
+   },
+   {
+    "name": "Cancún",
+    "latitude": 21.1619,
+    "longitude": -86.8515
+   },
+   {
+    "name": "Guadalajara",
+    "latitude": 20.6597,
+    "longitude": -103.3496
+   }
+  ]
+ },
+ {
+  "code": "MD",
+  "name": "Moldova",
+  "region": "Europe",
+  "cities": [
+   {
+    "name": "Chisinau",
+    "latitude": 47.0105,
+    "longitude": 28.8638
+   }
+  ]
+ },
+ {
+  "code": "MC",
+  "name": "Monaco",
+  "region": "Europe",
+  "cities": [
+   {
+    "name": "Monaco",
+    "latitude": 43.7384,
+    "longitude": 7.4246
+   }
+  ]
+ },
+ {
+  "code": "MN",
+  "name": "Mongolia",
+  "region": "Asia Pacific",
+  "cities": [
+   {
+    "name": "Ulaanbaatar",
+    "latitude": 47.8864,
+    "longitude": 106.9057
+   }
+  ]
+ },
+ {
+  "code": "ME",
+  "name": "Montenegro",
+  "region": "Europe",
+  "cities": [
+   {
+    "name": "Podgorica",
+    "latitude": 42.4304,
+    "longitude": 19.2594
+   }
+  ]
+ },
+ {
+  "code": "MA",
+  "name": "Morocco",
+  "region": "Africa & Middle East",
+  "cities": [
+   {
+    "name": "Rabat",
+    "latitude": 34.0209,
+    "longitude": -6.8416
+   },
+   {
+    "name": "Marrakesh",
+    "latitude": 31.6295,
+    "longitude": -7.9811
+   }
+  ]
+ },
+ {
+  "code": "MZ",
+  "name": "Mozambique",
+  "region": "Africa & Middle East",
+  "cities": [
+   {
+    "name": "Maputo",
+    "latitude": -25.9692,
+    "longitude": 32.5732
+   }
+  ]
+ },
+ {
+  "code": "MM",
+  "name": "Myanmar",
+  "region": "Asia Pacific",
+  "cities": [
+   {
+    "name": "Yangon",
+    "latitude": 16.8409,
+    "longitude": 96.1735
+   }
+  ]
+ },
+ {
+  "code": "NA",
+  "name": "Namibia",
+  "region": "Africa & Middle East",
+  "cities": [
+   {
+    "name": "Windhoek",
+    "latitude": -22.5609,
+    "longitude": 17.0658
+   }
+  ]
+ },
+ {
+  "code": "NP",
+  "name": "Nepal",
+  "region": "Asia Pacific",
+  "cities": [
+   {
+    "name": "Kathmandu",
+    "latitude": 27.7172,
+    "longitude": 85.324
+   }
+  ]
+ },
+ {
+  "code": "NL",
+  "name": "Netherlands",
+  "region": "Europe",
+  "cities": [
+   {
+    "name": "Amsterdam",
+    "latitude": 52.3676,
+    "longitude": 4.9041
+   },
+   {
+    "name": "Rotterdam",
+    "latitude": 51.9244,
+    "longitude": 4.4777
+   }
+  ]
+ },
+ {
+  "code": "NZ",
+  "name": "New Zealand",
+  "region": "Asia Pacific",
+  "cities": [
+   {
+    "name": "Auckland",
+    "latitude": -36.8485,
+    "longitude": 174.7633
+   },
+   {
+    "name": "Wellington",
+    "latitude": -41.2865,
+    "longitude": 174.7762
+   }
+  ]
+ },
+ {
+  "code": "NG",
+  "name": "Nigeria",
+  "region": "Africa & Middle East",
+  "cities": [
+   {
+    "name": "Lagos",
+    "latitude": 6.5244,
+    "longitude": 3.3792
+   },
+   {
+    "name": "Abuja",
+    "latitude": 9.0765,
+    "longitude": 7.3986
+   }
+  ]
+ },
+ {
+  "code": "MK",
+  "name": "North Macedonia",
+  "region": "Europe",
+  "cities": [
+   {
+    "name": "Skopje",
+    "latitude": 41.9981,
+    "longitude": 21.4254
+   }
+  ]
+ },
+ {
+  "code": "NO",
+  "name": "Norway",
+  "region": "Europe",
+  "cities": [
+   {
+    "name": "Oslo",
+    "latitude": 59.9139,
+    "longitude": 10.7522
+   },
+   {
+    "name": "Bergen",
+    "latitude": 60.3913,
+    "longitude": 5.3221
+   }
+  ]
+ },
+ {
+  "code": "OM",
+  "name": "Oman",
+  "region": "Africa & Middle East",
+  "cities": [
+   {
+    "name": "Muscat",
+    "latitude": 23.588,
+    "longitude": 58.3829
+   }
+  ]
+ },
+ {
+  "code": "PK",
+  "name": "Pakistan",
+  "region": "Asia Pacific",
+  "cities": [
+   {
+    "name": "Islamabad",
+    "latitude": 33.6844,
+    "longitude": 73.0479
+   },
+   {
+    "name": "Karachi",
+    "latitude": 24.8607,
+    "longitude": 67.0011
+   }
+  ]
+ },
+ {
+  "code": "PA",
+  "name": "Panama",
+  "region": "Americas",
+  "cities": [
+   {
+    "name": "Panama City",
+    "latitude": 8.9824,
+    "longitude": -79.5199
+   }
+  ]
+ },
+ {
+  "code": "PG",
+  "name": "Papua New Guinea",
+  "region": "Asia Pacific",
+  "cities": [
+   {
+    "name": "Port Moresby",
+    "latitude": -9.4438,
+    "longitude": 147.1803
+   }
+  ]
+ },
+ {
+  "code": "PY",
+  "name": "Paraguay",
+  "region": "Americas",
+  "cities": [
+   {
+    "name": "Asunción",
+    "latitude": -25.2637,
+    "longitude": -57.5759
+   }
+  ]
+ },
+ {
+  "code": "PE",
+  "name": "Peru",
+  "region": "Americas",
+  "cities": [
+   {
+    "name": "Lima",
+    "latitude": -12.0464,
+    "longitude": -77.0428
+   }
+  ]
+ },
+ {
+  "code": "PH",
+  "name": "Philippines",
+  "region": "Asia Pacific",
+  "cities": [
+   {
+    "name": "Manila",
+    "latitude": 14.5995,
+    "longitude": 120.9842
+   }
+  ]
+ },
+ {
+  "code": "PL",
+  "name": "Poland",
+  "region": "Europe",
+  "cities": [
+   {
+    "name": "Warsaw",
+    "latitude": 52.2297,
+    "longitude": 21.0122
+   },
+   {
+    "name": "Krakow",
+    "latitude": 50.0647,
+    "longitude": 19.945
+   }
+  ]
+ },
+ {
+  "code": "PT",
+  "name": "Portugal",
+  "region": "Europe",
+  "cities": [
+   {
+    "name": "Lisbon",
+    "latitude": 38.7223,
+    "longitude": -9.1393
+   },
+   {
+    "name": "Porto",
+    "latitude": 41.1579,
+    "longitude": -8.6291
+   }
+  ]
+ },
+ {
+  "code": "PR",
+  "name": "Puerto Rico",
+  "region": "Americas",
+  "cities": [
+   {
+    "name": "San Juan",
+    "latitude": 18.4655,
+    "longitude": -66.1057
+   }
+  ]
+ },
+ {
+  "code": "QA",
+  "name": "Qatar",
+  "region": "Africa & Middle East",
+  "cities": [
+   {
+    "name": "Doha",
+    "latitude": 25.2854,
+    "longitude": 51.531
+   }
+  ]
+ },
+ {
+  "code": "RO",
+  "name": "Romania",
+  "region": "Europe",
+  "cities": [
+   {
+    "name": "Bucharest",
+    "latitude": 44.4268,
+    "longitude": 26.1025
+   }
+  ]
+ },
+ {
+  "code": "RW",
+  "name": "Rwanda",
+  "region": "Africa & Middle East",
+  "cities": [
+   {
+    "name": "Kigali",
+    "latitude": -1.9441,
+    "longitude": 30.0619
+   }
+  ]
+ },
+ {
+  "code": "SA",
+  "name": "Saudi Arabia",
+  "region": "Africa & Middle East",
+  "cities": [
+   {
+    "name": "Riyadh",
+    "latitude": 24.7136,
+    "longitude": 46.6753
+   },
+   {
+    "name": "Jeddah",
+    "latitude": 21.4858,
+    "longitude": 39.1925
+   }
+  ]
+ },
+ {
+  "code": "SN",
+  "name": "Senegal",
+  "region": "Africa & Middle East",
+  "cities": [
+   {
+    "name": "Dakar",
+    "latitude": 14.7167,
+    "longitude": -17.4677
+   }
+  ]
+ },
+ {
+  "code": "RS",
+  "name": "Serbia",
+  "region": "Europe",
+  "cities": [
+   {
+    "name": "Belgrade",
+    "latitude": 44.7866,
+    "longitude": 20.4489
+   }
+  ]
+ },
+ {
+  "code": "SG",
+  "name": "Singapore",
+  "region": "Asia Pacific",
+  "cities": [
+   {
+    "name": "Singapore",
+    "latitude": 1.2905,
+    "longitude": 103.852
+   }
+  ]
+ },
+ {
+  "code": "SK",
+  "name": "Slovakia",
+  "region": "Europe",
+  "cities": [
+   {
+    "name": "Bratislava",
+    "latitude": 48.1486,
+    "longitude": 17.1077
+   }
+  ]
+ },
+ {
+  "code": "SI",
+  "name": "Slovenia",
+  "region": "Europe",
+  "cities": [
+   {
+    "name": "Ljubljana",
+    "latitude": 46.0569,
+    "longitude": 14.5058
+   }
+  ]
+ },
+ {
+  "code": "ZA",
+  "name": "South Africa",
+  "region": "Africa & Middle East",
+  "cities": [
+   {
+    "name": "Johannesburg",
+    "latitude": -26.2041,
+    "longitude": 28.0473
+   },
+   {
+    "name": "Cape Town",
+    "latitude": -33.9249,
+    "longitude": 18.4241
+   }
+  ]
+ },
+ {
+  "code": "KR",
+  "name": "South Korea",
+  "region": "Asia Pacific",
+  "cities": [
+   {
+    "name": "Seoul",
+    "latitude": 37.5665,
+    "longitude": 126.978
+   },
+   {
+    "name": "Busan",
+    "latitude": 35.1796,
+    "longitude": 129.0756
+   }
+  ]
+ },
+ {
+  "code": "ES",
+  "name": "Spain",
+  "region": "Europe",
+  "cities": [
+   {
+    "name": "Madrid",
+    "latitude": 40.4168,
+    "longitude": -3.7038
+   },
+   {
+    "name": "Barcelona",
+    "latitude": 41.3851,
+    "longitude": 2.1734
+   },
+   {
+    "name": "Valencia",
+    "latitude": 39.4699,
+    "longitude": -0.3763
+   },
+   {
+    "name": "Seville",
+    "latitude": 37.3891,
+    "longitude": -5.9845
+   }
+  ]
+ },
+ {
+  "code": "LK",
+  "name": "Sri Lanka",
+  "region": "Asia Pacific",
+  "cities": [
+   {
+    "name": "Colombo",
+    "latitude": 6.9271,
+    "longitude": 79.8612
+   }
+  ]
+ },
+ {
+  "code": "SE",
+  "name": "Sweden",
+  "region": "Europe",
+  "cities": [
+   {
+    "name": "Stockholm",
+    "latitude": 59.3293,
+    "longitude": 18.0686
+   },
+   {
+    "name": "Gothenburg",
+    "latitude": 57.7089,
+    "longitude": 11.9746
+   }
+  ]
+ },
+ {
+  "code": "CH",
+  "name": "Switzerland",
+  "region": "Europe",
+  "cities": [
+   {
+    "name": "Zurich",
+    "latitude": 47.3769,
+    "longitude": 8.5417
+   },
+   {
+    "name": "Geneva",
+    "latitude": 46.2044,
+    "longitude": 6.1432
+   },
+   {
+    "name": "Bern",
+    "latitude": 46.948,
+    "longitude": 7.4474
+   }
+  ]
+ },
+ {
+  "code": "TW",
+  "name": "Taiwan",
+  "region": "Asia Pacific",
+  "cities": [
+   {
+    "name": "Taipei",
+    "latitude": 25.033,
+    "longitude": 121.5654
+   }
+  ]
+ },
+ {
+  "code": "TZ",
+  "name": "Tanzania",
+  "region": "Africa & Middle East",
+  "cities": [
+   {
+    "name": "Dar es Salaam",
+    "latitude": -6.7924,
+    "longitude": 39.2083
+   }
+  ]
+ },
+ {
+  "code": "TH",
+  "name": "Thailand",
+  "region": "Asia Pacific",
+  "cities": [
+   {
+    "name": "Bangkok",
+    "latitude": 13.7563,
+    "longitude": 100.5018
+   },
+   {
+    "name": "Phuket",
+    "latitude": 7.8804,
+    "longitude": 98.3923
+   }
+  ]
+ },
+ {
+  "code": "TT",
+  "name": "Trinidad and Tobago",
+  "region": "Americas",
+  "cities": [
+   {
+    "name": "Port of Spain",
+    "latitude": 10.6596,
+    "longitude": -61.5089
+   }
+  ]
+ },
+ {
+  "code": "TN",
+  "name": "Tunisia",
+  "region": "Africa & Middle East",
+  "cities": [
+   {
+    "name": "Tunis",
+    "latitude": 36.8065,
+    "longitude": 10.1815
+   }
+  ]
+ },
+ {
+  "code": "TR",
+  "name": "Türkiye",
+  "region": "Europe",
+  "cities": [
+   {
+    "name": "Istanbul",
+    "latitude": 41.0082,
+    "longitude": 28.9784
+   },
+   {
+    "name": "Ankara",
+    "latitude": 39.9334,
+    "longitude": 32.8597
+   },
+   {
+    "name": "Antalya",
+    "latitude": 36.8969,
+    "longitude": 30.7133
+   }
+  ]
+ },
+ {
+  "code": "UG",
+  "name": "Uganda",
+  "region": "Africa & Middle East",
+  "cities": [
+   {
+    "name": "Kampala",
+    "latitude": 0.3476,
+    "longitude": 32.5825
+   }
+  ]
+ },
+ {
+  "code": "UA",
+  "name": "Ukraine",
+  "region": "Europe",
+  "cities": [
+   {
+    "name": "Kyiv",
+    "latitude": 50.4501,
+    "longitude": 30.5234
+   }
+  ]
+ },
+ {
+  "code": "AE",
+  "name": "United Arab Emirates",
+  "region": "Africa & Middle East",
+  "cities": [
+   {
+    "name": "Dubai",
+    "latitude": 25.2048,
+    "longitude": 55.2708
+   },
+   {
+    "name": "Abu Dhabi",
+    "latitude": 24.4539,
+    "longitude": 54.3773
+   }
+  ]
+ },
+ {
+  "code": "GB",
+  "name": "United Kingdom",
+  "region": "Europe",
+  "cities": [
+   {
+    "name": "London",
+    "latitude": 51.5074,
+    "longitude": -0.1278
+   },
+   {
+    "name": "Manchester",
+    "latitude": 53.4808,
+    "longitude": -2.2426
+   },
+   {
+    "name": "Edinburgh",
+    "latitude": 55.9533,
+    "longitude": -3.1883
+   },
+   {
+    "name": "Glasgow",
+    "latitude": 55.8642,
+    "longitude": -4.2518
+   }
+  ]
+ },
+ {
+  "code": "US",
+  "name": "United States",
+  "region": "Americas",
+  "cities": [
+   {
+    "name": "New York",
+    "latitude": 40.7128,
+    "longitude": -74.006
+   },
+   {
+    "name": "Los Angeles",
+    "latitude": 34.0522,
+    "longitude": -118.2437
+   },
+   {
+    "name": "Chicago",
+    "latitude": 41.8781,
+    "longitude": -87.6298
+   },
+   {
+    "name": "Miami",
+    "latitude": 25.7617,
+    "longitude": -80.1918
+   },
+   {
+    "name": "Dallas",
+    "latitude": 32.7767,
+    "longitude": -96.797
+   },
+   {
+    "name": "Seattle",
+    "latitude": 47.6062,
+    "longitude": -122.3321
+   },
+   {
+    "name": "San Francisco",
+    "latitude": 37.7749,
+    "longitude": -122.4194
+   },
+   {
+    "name": "Washington, D.C.",
+    "latitude": 38.9072,
+    "longitude": -77.0369
+   },
+   {
+    "name": "Atlanta",
+    "latitude": 33.749,
+    "longitude": -84.388
+   },
+   {
+    "name": "Denver",
+    "latitude": 39.7392,
+    "longitude": -104.9903
+   },
+   {
+    "name": "Las Vegas",
+    "latitude": 36.1699,
+    "longitude": -115.1398
+   },
+   {
+    "name": "Phoenix",
+    "latitude": 33.4484,
+    "longitude": -112.074
+   },
+   {
+    "name": "Boston",
+    "latitude": 42.3601,
+    "longitude": -71.0589
+   },
+   {
+    "name": "Honolulu",
+    "latitude": 21.3069,
+    "longitude": -157.8583
+   }
+  ]
+ },
+ {
+  "code": "UY",
+  "name": "Uruguay",
+  "region": "Americas",
+  "cities": [
+   {
+    "name": "Montevideo",
+    "latitude": -34.9011,
+    "longitude": -56.1645
+   }
+  ]
+ },
+ {
+  "code": "UZ",
+  "name": "Uzbekistan",
+  "region": "Asia Pacific",
+  "cities": [
+   {
+    "name": "Tashkent",
+    "latitude": 41.2995,
+    "longitude": 69.2401
+   }
+  ]
+ },
+ {
+  "code": "VE",
+  "name": "Venezuela",
+  "region": "Americas",
+  "cities": [
+   {
+    "name": "Caracas",
+    "latitude": 10.4806,
+    "longitude": -66.9036
+   }
+  ]
+ },
+ {
+  "code": "VN",
+  "name": "Vietnam",
+  "region": "Asia Pacific",
+  "cities": [
+   {
+    "name": "Hanoi",
+    "latitude": 21.0278,
+    "longitude": 105.8342
+   },
+   {
+    "name": "Ho Chi Minh City",
+    "latitude": 10.8231,
+    "longitude": 106.6297
+   }
+  ]
+ },
+ {
+  "code": "ZM",
+  "name": "Zambia",
+  "region": "Africa & Middle East",
+  "cities": [
+   {
+    "name": "Lusaka",
+    "latitude": -15.3875,
+    "longitude": 28.3228
+   }
+  ]
+ },
+ {
+  "code": "ZW",
+  "name": "Zimbabwe",
+  "region": "Africa & Middle East",
+  "cities": [
+   {
+    "name": "Harare",
+    "latitude": -17.8252,
+    "longitude": 31.0335
+   }
+  ]
+ }
+]

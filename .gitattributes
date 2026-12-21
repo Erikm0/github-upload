@@ -1,0 +1,13 @@
+# Pushed from Windows, built on macOS: keep source and data files LF in the repository.
+*.swift text eol=lf
+*.json text eol=lf
+*.yml text eol=lf
+*.plist text eol=lf
+*.py text eol=lf
+*.h text eol=lf
+*.modulemap text eol=lf
+*.bat text eol=crlf
+*.ps1 text eol=crlf
+*.a binary
+*.png binary
+*.ico binary

@@ -1,0 +1,14 @@
+build/
+.DerivedData/
+DerivedData/
+*.xcuserstate
+xcuserdata/
+.DS_Store
+Vendor/idevice-build/
+outputs/
+*.ipa
+Payload/
+out/
+Locus.xcodeproj/
+Vendor/idevice/libidevice_ffi.a
+build.log

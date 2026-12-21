@@ -1,0 +1,97 @@
+name: Build LocSim for iPhone (unsigned IPA)
+
+# Builds ios/ on a GitHub-hosted Mac and uploads an UNSIGNED .ipa as a workflow artifact.
+# Sign + install it with Sideloadly (Windows/macOS), SideStore, AltStore or Feather.
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - "ios/**"
+      - ".github/workflows/ios-build.yml"
+
+jobs:
+  build:
+    runs-on: macos-26
+    timeout-minutes: 45
+    defaults:
+      run:
+        working-directory: ios
+    env:
+      # Prebuilt idevice FFI static library, taken from the Locus commit this fork is based on.
+      LOCUS_REPO: https://github.com/ChrisMack32/Locus
+      LOCUS_COMMIT: bd0c1c39509ddc76ffe2c295624df903132b556f
+      IDEVICE_FFI_SHA256: 05e6f58f082ee9f866a60763debe9b016e003005d424ac227b8d459686a2b575
+      IDEVICE_HEADER_SHA256: 7b6104244863e1648073117a64a199441865be038f0dfa468f9fc6361649ea18
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Select the newest stable Xcode (needs the iOS 26 SDK or later)
+        uses: maxim-lobanov/setup-xcode@v1
+        with:
+          xcode-version: latest-stable
+
+      - name: Show toolchain
+        run: xcodebuild -version && xcodebuild -showsdks | grep -i iphoneos
+
+      - name: Verify bundled header
+        run: echo "${IDEVICE_HEADER_SHA256}  Vendor/idevice/idevice.h" | shasum -a 256 -c -
+
+      - name: Fetch idevice FFI library (pinned commit, checksum-verified)
+        run: |
+          set -euo pipefail
+          OUT=Vendor/idevice/libidevice_ffi.a
+          if ! curl -fsSL --retry 3 -o "$OUT" "${LOCUS_REPO}/raw/${LOCUS_COMMIT}/Vendor/idevice/libidevice_ffi.a"; then
+            echo "Direct download failed; fetching the pinned commit with git instead"
+            TMP=$(mktemp -d)
+            git -C "$TMP" init -q
+            git -C "$TMP" remote add origin "$LOCUS_REPO"
+            git -C "$TMP" fetch -q --depth 1 origin "$LOCUS_COMMIT"
+            git -C "$TMP" checkout -q FETCH_HEAD -- Vendor/idevice/libidevice_ffi.a
+            cp "$TMP/Vendor/idevice/libidevice_ffi.a" "$OUT"
+          fi
+          echo "${IDEVICE_FFI_SHA256}  $OUT" | shasum -a 256 -c -
+
+      - name: Validate country catalog
+        run: python3 tools/build_countries.py && git diff --ignore-cr-at-eol --exit-code -- Locus/Resources/Countries.json
+
+      - name: Generate Xcode project
+        run: |
+          brew install xcodegen
+          xcodegen generate
+
+      - name: Build (unsigned, device)
+        run: |
+          set -o pipefail
+          xcodebuild -project Locus.xcodeproj -target Locus -configuration Release -sdk iphoneos \
+            SYMROOT="$PWD/build" \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" \
+            build 2>&1 | tee build.log | tail -n 25
+
+      - name: Show compiler errors
+        if: failure()
+        run: grep -E "error:" build.log | head -60 || true
+
+      - name: Package IPA
+        run: |
+          set -euo pipefail
+          APP=$(find build/Release-iphoneos -maxdepth 1 -name '*.app' | head -1)
+          test -n "$APP"
+          mkdir -p out/Payload
+          cp -R "$APP" out/Payload/
+          (cd out && zip -qry LocSim-unsigned.ipa Payload)
+          ls -lh out/LocSim-unsigned.ipa
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: LocSim-unsigned-ipa
+          path: ios/out/LocSim-unsigned.ipa
+          if-no-files-found: error
+
+      - name: Upload build log on failure
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: build-log
+          path: ios/build.log
