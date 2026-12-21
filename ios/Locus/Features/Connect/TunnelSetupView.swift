@@ -37,13 +37,13 @@ struct TunnelSetupView: View {
             }
 
             if hasLocalDevVPN {
-                Section("LocalDevVPN found") {
-                    Text("LocalDevVPN is installed on this iPhone and will be used. Tap Start tunnel below.")
+                Section("Tunnel app already installed") {
+                    Text("An older tunnel app is installed on this iPhone and will be used. Tap Start tunnel below.")
                         .font(.subheadline)
                 }
             } else {
                 Section {
-                    stepRow(number: 1, title: "Install Clash Mi", detail: "Free App Store app. LocalDevVPN was removed from the App Store in December 2026; Clash Mi is what the iOS sideloading community uses now.", done: hasClashMi)
+                    stepRow(number: 1, title: "Install Clash Mi", detail: "Free app from the App Store (by Supernova Nebula LLC). It provides the local tunnel LocSim needs.", done: hasClashMi)
                     Button {
                         LoopbackTunnel.openAppStore()
                     } label: {

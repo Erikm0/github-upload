@@ -20,6 +20,13 @@ struct ConnectView: View {
 
     private var isBusy: Bool { store.isConnecting || store.isSavingSpot || session.isBusy }
 
+    private var appVersion: String {
+        let info = Bundle.main.infoDictionary
+        let short = info?["CFBundleShortVersionString"] as? String ?? "?"
+        let build = info?["CFBundleVersion"] as? String ?? "?"
+        return "\(short) (\(build))"
+    }
+
     private var visibleCountries: [CatalogCountry] {
         CountryCatalog.all.filter { country in
             (region == nil || country.region == region) && country.matches(search)
@@ -89,7 +96,11 @@ struct ConnectView: View {
                 Section {
                     Toggle("Vary position inside the city", isOn: $store.varyPosition)
                 } footer: {
-                    Text("When on, you land at a random spot up to 200 m from the city centre instead of exactly on it.")
+                    VStack(alignment: .leading, spacing: 8) {
+                        Text("When on, you land at a random spot up to 200 m from the city centre instead of exactly on it.")
+                        Text("LocSim \(appVersion) · tunnel app: \(LoopbackTunnel.provider.name)")
+                            .font(.caption2.monospaced())
+                    }
                 }
             }
             .listStyle(.insetGrouped)

@@ -98,7 +98,7 @@ struct SettingsView: View {
                 } header: {
                     Text("Tunnel")
                 } footer: {
-                    Text("Turn on the local tunnel before using a virtual location: Clash Mi with the loopback profile (see Local tunnel setup), or LocalDevVPN if you still have it. Default tunnel IP is 10.7.0.1. Start on Wi‑Fi first; it can keep working on cellular afterward.")
+                    Text("Turn on the local tunnel before using a virtual location: Clash Mi with the loopback profile (see Local tunnel setup). Default tunnel IP is 10.7.0.1. Start on Wi‑Fi first; it can keep working on cellular afterward.")
                 }
 
                 Section("Privacy") {
