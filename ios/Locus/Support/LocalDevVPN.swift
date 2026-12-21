@@ -2,16 +2,68 @@ import Darwin
 import Foundation
 import UIKit
 
-enum LocalDevVPN {
-    static let appStoreURL = URL(string: "https://apps.apple.com/us/app/localdevvpn/id6755608044")!
-    static let detectURL = URL(string: "localdevvpn://")!
+/// Upstream code still refers to `LocalDevVPN`; it now means "whichever loopback tunnel app is used".
+typealias LocalDevVPN = LoopbackTunnel
 
-    /// Starts the tunnel, then returns to Locus via `locus://`.
-    static let enableURL = URL(string: "localdevvpn://enable?scheme=locus")!
+/// The local "loopback" tunnel that lets this app reach iOS's own developer services at 10.7.0.1.
+///
+/// LocalDevVPN was removed from the App Store in December 2026. The replacement used by the
+/// iOS sideloading community (StikDebug 3.4) is **Clash Mi** (free, App Store) with a tiny
+/// profile whose `tun.loopback-address` routes 10.7.0.1 back into the iPhone. Nothing is proxied
+/// to the internet by that profile (single DIRECT rule). If LocalDevVPN is still installed on a
+/// phone, it is preferred because it needs no profile.
+enum LoopbackTunnel {
+    enum Provider {
+        case localDevVPN
+        case clashMi
 
-    static var isInstalled: Bool {
-        UIApplication.shared.canOpenURL(detectURL)
+        var name: String {
+            switch self {
+            case .localDevVPN: return "LocalDevVPN"
+            case .clashMi: return "Clash Mi"
+            }
+        }
     }
+
+    // LocalDevVPN (legacy, no longer on the App Store)
+    private static let localDevVPNDetectURL = URL(string: "localdevvpn://")!
+    private static let localDevVPNEnableURL = URL(string: "localdevvpn://enable?scheme=locus")!
+
+    // Clash Mi (https://clashmi.app). URL schemes from its Info.plist / FAQ.
+    static let clashMiAppStoreURL = URL(string: "https://apps.apple.com/app/clash-mi/id6744321968")!
+    private static let clashMiDetectURL = URL(string: "clashmi://")!
+    private static let clashMiConnectURL = URL(string: "clash://connect?background=true")!
+
+    /// Public copy of the loopback profile (the one StikDebug's setup imports). Clash Mi adds
+    /// profiles by link: Profiles → + → add config link → paste this.
+    static let profileLink = "https://raw.githubusercontent.com/StikDebug/StikDebug/main/loopback.yaml"
+
+    /// The same profile, shown in-app so it can be checked or hosted elsewhere.
+    static var profileYAML: String {
+        """
+        mode: rule
+        tun:
+          enable: true
+          loopback-address:
+            - \(TunnelConfig.targetIP)
+        proxies:
+          - name: Local Direct
+            type: direct
+        rules:
+          - MATCH,DIRECT
+          - MATCH,Local Direct
+        """
+    }
+
+    static var hasLocalDevVPN: Bool { UIApplication.shared.canOpenURL(localDevVPNDetectURL) }
+    static var hasClashMi: Bool { UIApplication.shared.canOpenURL(clashMiDetectURL) }
+
+    /// The tunnel app that will be used: LocalDevVPN if present, otherwise Clash Mi.
+    static var provider: Provider { hasLocalDevVPN ? .localDevVPN : .clashMi }
+
+    static var isInstalled: Bool { hasLocalDevVPN || hasClashMi }
+
+    static var appStoreURL: URL { clashMiAppStoreURL }
 
     /// True when traffic to the tunnel peer (usually `10.7.0.1`) leaves through a VPN interface.
     ///
@@ -31,21 +83,40 @@ enum LocalDevVPN {
         }
     }
 
+    /// Switch the tunnel on (LocalDevVPN returns to this app by itself; Clash Mi connects in the background).
     static func openInstalled() {
-        UIApplication.shared.open(enableURL)
+        switch provider {
+        case .localDevVPN:
+            UIApplication.shared.open(localDevVPNEnableURL)
+        case .clashMi:
+            UIApplication.shared.open(clashMiConnectURL)
+        }
+    }
+
+    /// Open Clash Mi itself, e.g. to add or select the loopback profile.
+    static func openTunnelApp() {
+        UIApplication.shared.open(provider == .localDevVPN ? localDevVPNDetectURL : clashMiDetectURL)
     }
 
     static func openAppStore() {
         UIApplication.shared.open(appStoreURL)
     }
 
-    /// Open LocalDevVPN to connect if installed; otherwise App Store.
+    /// Connect if a tunnel app is installed; otherwise open Clash Mi in the App Store.
     static func openOrInstall() {
         if isInstalled {
             openInstalled()
         } else {
             openAppStore()
         }
+    }
+
+    static func copyProfileLink() {
+        UIPasteboard.general.string = profileLink
+    }
+
+    static func copyProfileYAML() {
+        UIPasteboard.general.string = profileYAML
     }
 
     /// UDP `connect` sends nothing. The kernel only picks the source address for the route.

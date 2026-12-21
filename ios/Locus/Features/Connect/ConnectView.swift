@@ -13,6 +13,7 @@ struct ConnectView: View {
     @State private var region: String?
     @State private var expanded: Set<String> = []
     @State private var showSettings = false
+    @State private var showTunnelSetup = false
     @State private var confirmOverwrite = false
     @State private var vpnConnected = LocalDevVPN.isConnected
     @State private var camera: MapCameraPosition = .automatic
@@ -107,6 +108,9 @@ struct ConnectView: View {
             .sheet(isPresented: $showSettings) {
                 SettingsView()
             }
+            .sheet(isPresented: $showTunnelSetup, onDismiss: refreshTunnel) {
+                TunnelSetupSheet()
+            }
             .confirmationDialog(
                 "Replace your saved spot?",
                 isPresented: $confirmOverwrite,
@@ -154,10 +158,10 @@ struct ConnectView: View {
                 if !vpnConnected {
                     SetupRow(
                         icon: "lock.shield.fill",
-                        title: "Turn on LocalDevVPN",
-                        detail: "LocSim reaches iOS's location service through this free local tunnel app. Nothing leaves your phone.",
-                        action: LocalDevVPN.isInstalled ? "Connect" : "Get it"
-                    ) { LocalDevVPN.openOrInstall() }
+                        title: "Turn on the local tunnel",
+                        detail: "LocSim reaches iOS's location service through a local tunnel app (Clash Mi, free). It doesn't change your IP and nothing leaves your phone.",
+                        action: "Set up"
+                    ) { showTunnelSetup = true }
                 }
             } header: {
                 Text("Setup")
