@@ -83,7 +83,7 @@ struct StatusBarView: View {
     private var title: String {
         switch display {
         case .notSpoofing: return "Not Spoofing"
-        case .connectVPN: return "Connect LocalDevVPN"
+        case .connectVPN: return "Turn on local tunnel"
         case .status(let text): return text
         }
     }

@@ -13,6 +13,7 @@ struct SetupFlowView: View {
     @State private var appear = false
     @State private var showImporter = false
     @State private var localDevVPNInstalled = LocalDevVPN.isInstalled
+    @State private var profileLinkCopied = false
     @Environment(\.scenePhase) private var scenePhase
 
     enum Step: Int, CaseIterable {
@@ -307,12 +308,12 @@ struct SetupFlowView: View {
                     .foregroundStyle(LocusTheme.accent)
 
                 VStack(spacing: 10) {
-                    Text(localDevVPNInstalled ? "Connect LocalDevVPN" : "One more app")
+                    Text(localDevVPNInstalled ? "Turn on the local tunnel" : "One more app")
                         .font(.title.weight(.bold))
 
                     Text(localDevVPNInstalled
-                         ? "LocalDevVPN is installed. Open it to turn on the private tunnel Locus needs, then come back here."
-                         : "LocalDevVPN creates a private tunnel Locus uses to talk to your phone’s location system. Install it, turn it on, then you’re ready to teleport.")
+                         ? "\(LocalDevVPN.provider.name) is installed. Make sure the loopback profile is added, then turn the tunnel on and come back here."
+                         : "A free app called Clash Mi creates the local tunnel LocSim uses to talk to your phone’s location system. Install it, add the loopback profile, turn it on, and you’re ready.")
                         .font(.body)
                         .foregroundStyle(.secondary)
                         .multilineTextAlignment(.center)
@@ -321,12 +322,14 @@ struct SetupFlowView: View {
 
                 VStack(alignment: .leading, spacing: 12) {
                     if localDevVPNInstalled {
-                        tipRow(systemImage: "checkmark.circle.fill", title: "Installed", detail: "LocalDevVPN is on this iPhone.")
-                        tipRow(systemImage: "power.circle.fill", title: "Connect", detail: "Tap below to open it and start the tunnel. You’ll bounce back to Locus.")
+                        tipRow(systemImage: "checkmark.circle.fill", title: "Installed", detail: "\(LocalDevVPN.provider.name) is on this iPhone.")
                     } else {
-                        tipRow(systemImage: "arrow.down.app.fill", title: "Install", detail: "Get LocalDevVPN from the App Store.")
-                        tipRow(systemImage: "power.circle.fill", title: "Connect", detail: "Open it and turn the VPN on. Leave the default IP alone.")
+                        tipRow(systemImage: "arrow.down.app.fill", title: "Install", detail: "Get Clash Mi (free) from the App Store.")
                     }
+                    if LocalDevVPN.provider == .clashMi {
+                        tipRow(systemImage: "link", title: "Add the profile (once)", detail: "Tap “Copy profile link” below. In Clash Mi tap +, choose add config link, paste, save, and select it.")
+                    }
+                    tipRow(systemImage: "power.circle.fill", title: "Connect", detail: "Turn the tunnel on (button below, or the switch in Clash Mi). Only one VPN can be on at a time.")
                     tipRow(systemImage: "wifi", title: "First teleport on Wi‑Fi", detail: "Start your first teleport while on Wi‑Fi. After that, it can keep working on cellular.")
                 }
                 .padding(18)
@@ -346,7 +349,7 @@ struct SetupFlowView: View {
                 } label: {
                     HStack(spacing: 8) {
                         Image(systemName: localDevVPNInstalled ? "lock.shield.fill" : "apple.logo")
-                        Text(localDevVPNInstalled ? "Open LocalDevVPN" : "Get LocalDevVPN")
+                        Text(localDevVPNInstalled ? "Start tunnel" : "Get Clash Mi")
                             .fontWeight(.semibold)
                     }
                     .frame(maxWidth: .infinity)
@@ -356,6 +359,25 @@ struct SetupFlowView: View {
                     .contentShape(Capsule())
                 }
                 .buttonStyle(.plain)
+
+                if LocalDevVPN.provider == .clashMi {
+                    Button {
+                        LocalDevVPN.copyProfileLink()
+                        profileLinkCopied = true
+                    } label: {
+                        HStack(spacing: 8) {
+                            Image(systemName: profileLinkCopied ? "checkmark" : "link")
+                            Text(profileLinkCopied ? "Profile link copied" : "Copy profile link")
+                                .fontWeight(.semibold)
+                        }
+                        .frame(maxWidth: .infinity)
+                        .padding(.vertical, 14)
+                        .foregroundStyle(.primary)
+                        .locusGlass(.interactive, in: Capsule())
+                        .contentShape(Capsule())
+                    }
+                    .buttonStyle(.plain)
+                }
 
                 primaryButton("I’ve connected it — continue") {
                     onFinished()

@@ -43,7 +43,7 @@
 	<key>NSLocationAlwaysAndWhenInUseUsageDescription</key>
 	<string>LocSim keeps a light location session alive so the virtual location can stay active in the background.</string>
 	<key>NSLocalNetworkUsageDescription</key>
-	<string>Locus uses the local network to advertise as a pairable host (iOS 27 pairing) and to reach the developer tunnel (LocalDevVPN) for GPS override.</string>
+	<string>LocSim uses the local network to pair with this iPhone (iOS 27) and to reach the local developer tunnel (Clash Mi loopback) for the virtual location.</string>
 	<key>NSBonjourServices</key>
 	<array>
 		<string>_remotepairing._tcp</string>
@@ -112,6 +112,8 @@
 	<key>LSApplicationQueriesSchemes</key>
 	<array>
 		<string>localdevvpn</string>
+		<string>clash</string>
+		<string>clashmi</string>
 	</array>
 	<key>CFBundleURLTypes</key>
 	<array>

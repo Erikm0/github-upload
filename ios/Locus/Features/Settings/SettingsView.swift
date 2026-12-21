@@ -78,6 +78,11 @@ struct SettingsView: View {
                     Button("Save tunnel IP") {
                         TunnelConfig.setTargetIP(tunnelIP)
                     }
+                    NavigationLink {
+                        TunnelSetupView()
+                    } label: {
+                        Label("Local tunnel setup (Clash Mi)", systemImage: "list.number")
+                    }
                     Button {
                         if localDevVPNInstalled {
                             LocalDevVPN.openInstalled()
@@ -86,14 +91,14 @@ struct SettingsView: View {
                         }
                     } label: {
                         Label(
-                            localDevVPNInstalled ? "Open LocalDevVPN" : "Get LocalDevVPN (App Store)",
+                            localDevVPNInstalled ? "Start tunnel (\(LocalDevVPN.provider.name))" : "Get Clash Mi (App Store)",
                             systemImage: localDevVPNInstalled ? "lock.shield.fill" : "arrow.down.app.fill"
                         )
                     }
                 } header: {
                     Text("Tunnel")
                 } footer: {
-                    Text("Connect LocalDevVPN before teleporting. Default tunnel IP is 10.7.0.1. Start a spoof on Wi‑Fi first; it can keep working on cellular afterward.")
+                    Text("Turn on the local tunnel before using a virtual location: Clash Mi with the loopback profile (see Local tunnel setup). Default tunnel IP is 10.7.0.1. Start on Wi‑Fi first; it can keep working on cellular afterward.")
                 }
 
                 Section("Privacy") {

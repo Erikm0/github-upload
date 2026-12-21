@@ -13,11 +13,19 @@ struct ConnectView: View {
     @State private var region: String?
     @State private var expanded: Set<String> = []
     @State private var showSettings = false
+    @State private var showTunnelSetup = false
     @State private var confirmOverwrite = false
     @State private var vpnConnected = LocalDevVPN.isConnected
     @State private var camera: MapCameraPosition = .automatic
 
     private var isBusy: Bool { store.isConnecting || store.isSavingSpot || session.isBusy }
+
+    private var appVersion: String {
+        let info = Bundle.main.infoDictionary
+        let short = info?["CFBundleShortVersionString"] as? String ?? "?"
+        let build = info?["CFBundleVersion"] as? String ?? "?"
+        return "\(short) (\(build))"
+    }
 
     private var visibleCountries: [CatalogCountry] {
         CountryCatalog.all.filter { country in
@@ -88,7 +96,11 @@ struct ConnectView: View {
                 Section {
                     Toggle("Vary position inside the city", isOn: $store.varyPosition)
                 } footer: {
-                    Text("When on, you land at a random spot up to 200 m from the city centre instead of exactly on it.")
+                    VStack(alignment: .leading, spacing: 8) {
+                        Text("When on, you land at a random spot up to 200 m from the city centre instead of exactly on it.")
+                        Text("LocSim \(appVersion) · tunnel app: \(LoopbackTunnel.provider.name)")
+                            .font(.caption2.monospaced())
+                    }
                 }
             }
             .listStyle(.insetGrouped)
@@ -106,6 +118,9 @@ struct ConnectView: View {
             }
             .sheet(isPresented: $showSettings) {
                 SettingsView()
+            }
+            .sheet(isPresented: $showTunnelSetup, onDismiss: refreshTunnel) {
+                TunnelSetupSheet()
             }
             .confirmationDialog(
                 "Replace your saved spot?",
@@ -154,10 +169,10 @@ struct ConnectView: View {
                 if !vpnConnected {
                     SetupRow(
                         icon: "lock.shield.fill",
-                        title: "Turn on LocalDevVPN",
-                        detail: "LocSim reaches iOS's location service through this free local tunnel app. Nothing leaves your phone.",
-                        action: LocalDevVPN.isInstalled ? "Connect" : "Get it"
-                    ) { LocalDevVPN.openOrInstall() }
+                        title: "Turn on the local tunnel",
+                        detail: "LocSim reaches iOS's location service through a local tunnel app (Clash Mi, free). It doesn't change your IP and nothing leaves your phone.",
+                        action: "Set up"
+                    ) { showTunnelSetup = true }
                 }
             } header: {
                 Text("Setup")

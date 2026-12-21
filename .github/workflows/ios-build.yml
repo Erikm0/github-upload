@@ -84,15 +84,19 @@ jobs:
           set -euo pipefail
           APP=$(find build/Release-iphoneos -maxdepth 1 -name '*.app' | head -1)
           test -n "$APP"
+          VERSION=$(/usr/libexec/PlistBuddy -c 'Print :CFBundleShortVersionString' "$APP/Info.plist")
+          # Version + run number in the file name, so different builds can't be mixed up.
+          IPA="LocSim-${VERSION}-run${GITHUB_RUN_NUMBER}-unsigned.ipa"
           mkdir -p out/Payload
           cp -R "$APP" out/Payload/
-          (cd out && zip -qry LocSim-unsigned.ipa Payload)
-          ls -lh out/LocSim-unsigned.ipa
+          (cd out && zip -qry "$IPA" Payload)
+          ls -lh "out/$IPA"
+          echo "### Built $IPA (branch ${GITHUB_REF_NAME}, commit ${GITHUB_SHA::7})" >> "$GITHUB_STEP_SUMMARY"
 
       - uses: actions/upload-artifact@v4
         with:
-          name: LocSim-unsigned-ipa
-          path: ios/out/LocSim-unsigned.ipa
+          name: LocSim-ipa-run${{ github.run_number }}
+          path: ios/out/*.ipa
           if-no-files-found: error
 
       - name: Upload build log on failure
