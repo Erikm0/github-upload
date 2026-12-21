@@ -22,7 +22,9 @@ jobs:
       LOCUS_REPO: https://github.com/ChrisMack32/Locus
       LOCUS_COMMIT: bd0c1c39509ddc76ffe2c295624df903132b556f
       IDEVICE_FFI_SHA256: 05e6f58f082ee9f866a60763debe9b016e003005d424ac227b8d459686a2b575
-      IDEVICE_HEADER_SHA256: 7b6104244863e1648073117a64a199441865be038f0dfa468f9fc6361649ea18
+      # SHA-256 of upstream's header with LF line endings (checked after stripping CRs, because
+      # Git on Windows and web uploads may store it with CRLF).
+      IDEVICE_HEADER_SHA256_LF: 23b7a97ed37ebd9bc53e7620b9da8a9d1b5961f05252201462b7c5bd39e0fcc0
 
     steps:
       - uses: actions/checkout@v4
@@ -35,8 +37,12 @@ jobs:
       - name: Show toolchain
         run: xcodebuild -version && xcodebuild -showsdks | grep -i iphoneos
 
-      - name: Verify bundled header
-        run: echo "${IDEVICE_HEADER_SHA256}  Vendor/idevice/idevice.h" | shasum -a 256 -c -
+      - name: Verify bundled header (line-ending independent)
+        run: |
+          ACTUAL=$(tr -d '\r' < Vendor/idevice/idevice.h | shasum -a 256 | cut -d' ' -f1)
+          echo "expected $IDEVICE_HEADER_SHA256_LF"
+          echo "actual   $ACTUAL"
+          test "$ACTUAL" = "$IDEVICE_HEADER_SHA256_LF"
 
       - name: Fetch idevice FFI library (pinned commit, checksum-verified)
         run: |
