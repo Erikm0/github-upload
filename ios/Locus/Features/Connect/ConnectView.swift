@@ -2,7 +2,8 @@ import MapKit
 import NetworkExtension
 import SwiftUI
 
-/// VPN-app-style home screen: status + Quick Connect, saved spot, and a country list.
+/// VPN-app-style home screen: status + Quick Connect, exact map picker, named saved places,
+/// and a country list.
 struct ConnectView: View {
     @EnvironmentObject private var session: SpoofSession
     @EnvironmentObject private var pairing: PairingStore
@@ -14,11 +15,17 @@ struct ConnectView: View {
     @State private var expanded: Set<String> = []
     @State private var showSettings = false
     @State private var showTunnelSetup = false
-    @State private var confirmOverwrite = false
+    @State private var showPicker = false
+    @State private var pickerStart: CLLocationCoordinate2D?
+    @State private var renaming: SavedPlace?
+    @State private var renameText = ""
+    @State private var pendingSave: CLLocation?
+    @State private var showSaveNamePrompt = false
+    @State private var newPlaceName = ""
     @State private var vpnConnected = LocalDevVPN.isConnected
     @State private var camera: MapCameraPosition = .automatic
 
-    private var isBusy: Bool { store.isConnecting || store.isSavingSpot || session.isBusy }
+    private var isBusy: Bool { store.isConnecting || store.isReadingLocation || session.isBusy }
 
     private var appVersion: String {
         let info = Bundle.main.infoDictionary
@@ -55,11 +62,19 @@ struct ConnectView: View {
                 setupSection
 
                 Section {
-                    savedSpotCard
+                    placeButtons
+                    if session.favorites.isEmpty {
+                        Text("No saved places yet. Save where you are now, or pick any spot on the map and save it with a name.")
+                            .font(.subheadline)
+                            .foregroundStyle(.secondary)
+                    }
+                    ForEach(session.favorites) { place in
+                        savedPlaceRow(place)
+                    }
                 } header: {
-                    Text("My saved spot")
+                    Text("Saved places")
                 } footer: {
-                    Text("Saving reads your real GPS. If a virtual location is on, it pauses for a few seconds and then comes back.")
+                    Text("Tap a place to go there. Swipe left to rename or delete; touch and hold for more. “Save my location” reads your real GPS — if a virtual location is on, it pauses for a few seconds and then comes back.")
                 }
 
                 if search.isEmpty, !recentCountries.isEmpty {
@@ -107,6 +122,14 @@ struct ConnectView: View {
             .searchable(text: $search, placement: .navigationBarDrawer(displayMode: .automatic), prompt: "Search countries or cities")
             .navigationTitle("LocSim")
             .toolbar {
+                ToolbarItem(placement: .topBarLeading) {
+                    Button {
+                        openPicker(at: nil)
+                    } label: {
+                        Image(systemName: "mappin.and.ellipse")
+                    }
+                    .accessibilityLabel("Choose on map")
+                }
                 ToolbarItem(placement: .topBarTrailing) {
                     Button {
                         showSettings = true
@@ -122,15 +145,26 @@ struct ConnectView: View {
             .sheet(isPresented: $showTunnelSetup, onDismiss: refreshTunnel) {
                 TunnelSetupSheet()
             }
-            .confirmationDialog(
-                "Replace your saved spot?",
-                isPresented: $confirmOverwrite,
-                titleVisibility: .visible
-            ) {
-                Button("Save my current location") { saveSpot() }
-                Button("Cancel", role: .cancel) {}
+            .sheet(isPresented: $showPicker) {
+                LocationPickerView(start: pickerStart)
+            }
+            .alert("Name this place", isPresented: $showSaveNamePrompt) {
+                TextField("e.g. Home, Office, Gym", text: $newPlaceName)
+                Button("Save") { saveReadLocation() }
+                Button("Cancel", role: .cancel) { pendingSave = nil }
             } message: {
-                Text("The spot saved earlier will be replaced with where you are now.")
+                Text("Your real location was read. Give it a name so you can jump back here with one tap.")
+            }
+            .alert("Rename place", isPresented: Binding(
+                get: { renaming != nil },
+                set: { if !$0 { renaming = nil } }
+            )) {
+                TextField("Name", text: $renameText)
+                Button("Save") {
+                    if let place = renaming { session.renameFavorite(place, to: renameText) }
+                    renaming = nil
+                }
+                Button("Cancel", role: .cancel) { renaming = nil }
             }
             .onAppear {
                 refreshTunnel()
@@ -180,68 +214,140 @@ struct ConnectView: View {
         }
     }
 
-    // MARK: - Saved spot
+    // MARK: - Saved places & map picker
 
-    private var savedSpotCard: some View {
-        VStack(alignment: .leading, spacing: 12) {
-            HStack(spacing: 12) {
-                Image(systemName: store.savedSpot == nil ? "mappin.slash" : "mappin.and.ellipse")
-                    .font(.title2)
-                    .foregroundStyle(LocusTheme.accent)
-                    .frame(width: 36)
-                VStack(alignment: .leading, spacing: 2) {
-                    if let spot = store.savedSpot {
-                        Text("Saved \(spot.savedAt.formatted(date: .abbreviated, time: .shortened))")
-                            .font(.subheadline.weight(.semibold))
-                        Text(String(format: "%.5f, %.5f · ±%.0f m", spot.latitude, spot.longitude, spot.accuracy))
-                            .font(.caption.monospaced())
-                            .foregroundStyle(.secondary)
+    private var placeButtons: some View {
+        HStack(spacing: 10) {
+            Button {
+                saveMyLocation()
+            } label: {
+                HStack(spacing: 6) {
+                    if store.isReadingLocation {
+                        ProgressView()
                     } else {
-                        Text("No spot saved yet")
-                            .font(.subheadline.weight(.semibold))
-                        Text("Save where you are now, then jump back to it any time.")
-                            .font(.caption)
-                            .foregroundStyle(.secondary)
+                        Image(systemName: "square.and.arrow.down.fill")
                     }
+                    Text("Save my location")
                 }
-                Spacer(minLength: 0)
-                if store.isSavingSpot {
-                    ProgressView()
-                }
+                .font(.subheadline.weight(.semibold))
+                .frame(maxWidth: .infinity)
+                .padding(.vertical, 10)
             }
+            .buttonStyle(.bordered)
+            .tint(LocusTheme.accent)
+            .disabled(isBusy)
 
-            HStack(spacing: 10) {
-                Button {
-                    if store.savedSpot == nil { saveSpot() } else { confirmOverwrite = true }
-                } label: {
-                    Label("Save my location", systemImage: "square.and.arrow.down.fill")
-                        .font(.subheadline.weight(.semibold))
-                        .frame(maxWidth: .infinity)
-                        .padding(.vertical, 10)
-                }
-                .buttonStyle(.bordered)
-                .tint(LocusTheme.accent)
-                .disabled(isBusy)
-
-                Button {
-                    store.showSavedSpot(session: session, pairing: pairing)
-                } label: {
-                    Label("Show saved spot", systemImage: "location.fill")
-                        .font(.subheadline.weight(.semibold))
-                        .frame(maxWidth: .infinity)
-                        .padding(.vertical, 10)
-                }
-                .buttonStyle(.borderedProminent)
-                .tint(LocusTheme.accent)
-                .foregroundStyle(.black)
-                .disabled(isBusy || store.savedSpot == nil)
+            Button {
+                openPicker(at: nil)
+            } label: {
+                Label("Choose on map", systemImage: "mappin.and.ellipse")
+                    .font(.subheadline.weight(.semibold))
+                    .frame(maxWidth: .infinity)
+                    .padding(.vertical, 10)
             }
+            .buttonStyle(.borderedProminent)
+            .tint(LocusTheme.accent)
+            .foregroundStyle(.black)
         }
         .padding(.vertical, 4)
     }
 
-    private func saveSpot() {
-        Task { await store.saveCurrentLocation(session: session, pairing: pairing) }
+    private func savedPlaceRow(_ place: SavedPlace) -> some View {
+        Button {
+            store.connect(toSaved: place, session: session, pairing: pairing)
+        } label: {
+            HStack(spacing: 12) {
+                Image(systemName: "mappin.circle.fill")
+                    .font(.title2)
+                    .foregroundStyle(LocusTheme.accent)
+                VStack(alignment: .leading, spacing: 2) {
+                    Text(place.name)
+                        .font(.body.weight(.medium))
+                        .foregroundStyle(.primary)
+                        .lineLimit(1)
+                    Text(String(format: "%.5f, %.5f", place.latitude, place.longitude))
+                        .font(.caption.monospaced())
+                        .foregroundStyle(.secondary)
+                }
+                Spacer(minLength: 8)
+                if isCurrent(place) {
+                    Text("Connected")
+                        .font(.caption.weight(.bold))
+                        .foregroundStyle(LocusTheme.statusGood)
+                }
+            }
+            .contentShape(Rectangle())
+        }
+        .disabled(isBusy)
+        .swipeActions(edge: .trailing, allowsFullSwipe: false) {
+            Button(role: .destructive) {
+                session.removeFavorite(place)
+            } label: {
+                Label("Delete", systemImage: "trash")
+            }
+            Button {
+                startRename(place)
+            } label: {
+                Label("Rename", systemImage: "pencil")
+            }
+            .tint(.orange)
+        }
+        .contextMenu {
+            Button {
+                store.connect(toSaved: place, session: session, pairing: pairing)
+            } label: {
+                Label("Go here", systemImage: "location.fill")
+            }
+            Button {
+                startRename(place)
+            } label: {
+                Label("Rename", systemImage: "pencil")
+            }
+            Button {
+                openPicker(at: place.coordinate)
+            } label: {
+                Label("Show on map", systemImage: "map")
+            }
+            Button(role: .destructive) {
+                session.removeFavorite(place)
+            } label: {
+                Label("Delete", systemImage: "trash")
+            }
+        }
+    }
+
+    private func isCurrent(_ place: SavedPlace) -> Bool {
+        guard session.isSpoofing, let sim = session.simulated else { return false }
+        return abs(sim.latitude - place.latitude) < 0.00005 && abs(sim.longitude - place.longitude) < 0.00005
+    }
+
+    private func startRename(_ place: SavedPlace) {
+        renameText = place.name
+        renaming = place
+    }
+
+    /// Opens the map picker at `coordinate`, else at the current virtual location, else at the real one.
+    private func openPicker(at coordinate: CLLocationCoordinate2D?) {
+        pickerStart = coordinate ?? (session.isSpoofing ? session.simulated : nil) ?? session.realCoordinate
+        showPicker = true
+    }
+
+    private func saveMyLocation() {
+        Task {
+            guard let fix = await store.readRealLocation(session: session, pairing: pairing) else { return }
+            pendingSave = fix
+            newPlaceName = await ConnectStore.suggestedName(for: fix.coordinate) ?? "My location"
+            showSaveNamePrompt = true
+        }
+    }
+
+    private func saveReadLocation() {
+        guard let fix = pendingSave else { return }
+        let trimmed = newPlaceName.trimmingCharacters(in: .whitespacesAndNewlines)
+        let name = trimmed.isEmpty ? "My location" : trimmed
+        session.addFavorite(name: name, coordinate: fix.coordinate)
+        store.notice = "Saved “\(name)” (accurate to about \(Int(fix.horizontalAccuracy.rounded())) m)."
+        pendingSave = nil
     }
 
     // MARK: - Lists
