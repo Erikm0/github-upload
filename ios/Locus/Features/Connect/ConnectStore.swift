@@ -1,22 +1,13 @@
 import CoreLocation
 import Foundation
 
-/// The one place saved with "Save my location" (read from the real GPS, never a simulated fix).
-struct SavedSpot: Codable, Equatable {
-    var latitude: Double
-    var longitude: Double
-    var accuracy: Double
-    var savedAt: Date
-
-    var coordinate: CLLocationCoordinate2D {
-        CLLocationCoordinate2D(latitude: latitude, longitude: longitude)
-    }
-}
-
 /// What the Connect screen last connected to, used for display and Quick Connect.
 struct ConnectTarget: Codable, Equatable {
     enum Kind: String, Codable {
         case country
+        /// A named saved place, or a point picked on the map.
+        case place
+        /// Written by 1.1.x for its single saved spot; still decoded so Quick Connect keeps working.
         case savedSpot
     }
 
@@ -38,14 +29,14 @@ struct ConnectTarget: Codable, Equatable {
     }
 }
 
-/// State behind the NordVPN-style Connect screen: country connects, Quick Connect,
-/// and the saved spot. The actual location override is done by `SpoofSession`.
+/// State behind the VPN-style Connect screen: country connects, map-picked points, named saved
+/// places and Quick Connect. The actual location override is done by `SpoofSession`, and saved
+/// places are `SpoofSession.favorites` (shared with the Map tab).
 @MainActor
 final class ConnectStore: ObservableObject {
-    @Published private(set) var savedSpot: SavedSpot?
     @Published private(set) var lastTarget: ConnectTarget?
     @Published private(set) var recentCountryCodes: [String] = []
-    @Published private(set) var isSavingSpot = false
+    @Published private(set) var isReadingLocation = false
     @Published private(set) var isConnecting = false
     /// Short message shown as a banner on the Connect screen.
     @Published var notice: String?
@@ -55,7 +46,6 @@ final class ConnectStore: ObservableObject {
     }
 
     private enum Keys {
-        static let savedSpot = "locsim.savedSpot"
         static let lastTarget = "locsim.lastTarget"
         static let recents = "locsim.recentCountries"
         static let varyPosition = "locsim.varyPosition"
@@ -68,7 +58,6 @@ final class ConnectStore: ObservableObject {
         // The only stored property without a default goes first, so `self` is fully
         // initialised before the other @Published setters run.
         varyPosition = defaults.object(forKey: Keys.varyPosition) as? Bool ?? true
-        savedSpot = Self.decode(SavedSpot.self, key: Keys.savedSpot)
         lastTarget = Self.decode(ConnectTarget.self, key: Keys.lastTarget)
         recentCountryCodes = defaults.stringArray(forKey: Keys.recents) ?? []
     }
@@ -91,23 +80,27 @@ final class ConnectStore: ObservableObject {
         }
     }
 
-    func showSavedSpot(session: SpoofSession, pairing: PairingStore) {
-        guard let spot = savedSpot else {
-            notice = "No saved spot yet. Tap “Save my location” first."
-            return
-        }
+    /// Go exactly to a saved place (no random offset).
+    func connect(toSaved place: SavedPlace, session: SpoofSession, pairing: PairingStore) {
+        connect(toCoordinate: place.coordinate, title: place.name, session: session, pairing: pairing)
+    }
+
+    /// Go exactly to a point (picked on the map, searched, or typed as coordinates).
+    func connect(toCoordinate coordinate: CLLocationCoordinate2D, title: String, session: SpoofSession, pairing: PairingStore) {
+        let name = title.trimmingCharacters(in: .whitespacesAndNewlines)
         let target = ConnectTarget(
-            kind: .savedSpot,
+            kind: .place,
             countryCode: nil,
-            title: "My saved spot",
-            subtitle: "Saved " + spot.savedAt.formatted(date: .abbreviated, time: .shortened),
-            latitude: spot.latitude,
-            longitude: spot.longitude
+            title: name.isEmpty ? "Custom location" : name,
+            subtitle: CoordinateParser.decimalText(coordinate),
+            latitude: coordinate.latitude,
+            longitude: coordinate.longitude
         )
         go(to: target, session: session, pairing: pairing, then: nil)
     }
 
-    /// Like a VPN's Quick Connect: the last place used here, else the saved spot, else a recent country.
+    /// Like a VPN's Quick Connect: the last place used here, else the newest saved place,
+    /// else a recent country.
     func quickConnect(session: SpoofSession, pairing: PairingStore) {
         if let last = lastTarget {
             if last.kind == .country, let country = CountryCatalog.country(code: last.countryCode),
@@ -116,8 +109,8 @@ final class ConnectStore: ObservableObject {
             } else {
                 go(to: last, session: session, pairing: pairing, then: nil)
             }
-        } else if savedSpot != nil {
-            showSavedSpot(session: session, pairing: pairing)
+        } else if let place = session.favorites.first {
+            connect(toSaved: place, session: session, pairing: pairing)
         } else if let country = CountryCatalog.country(code: recentCountryCodes.first)
                     ?? CountryCatalog.country(code: "US") ?? CountryCatalog.all.first {
             connect(to: country, session: session, pairing: pairing)
@@ -159,7 +152,8 @@ final class ConnectStore: ObservableObject {
             lastTarget = target
             Self.encode(target, key: Keys.lastTarget)
             // Give the Map tab's recents a readable name instead of bare coordinates.
-            session.pushNamedRecent(name: "\(target.title) · \(target.subtitle)", coordinate: target.coordinate)
+            session.pushNamedRecent(name: target.kind == .country ? "\(target.title) · \(target.subtitle)" : target.title,
+                                    coordinate: target.coordinate)
             onSuccess?()
         }
     }
@@ -173,17 +167,17 @@ final class ConnectStore: ObservableObject {
         UserDefaults.standard.set(recentCountryCodes, forKey: Keys.recents)
     }
 
-    // MARK: - Saved spot
+    // MARK: - Real location
 
-    /// Reads the real GPS position and stores it as the saved spot.
+    /// Reads the real GPS position (for "Save my location").
     ///
     /// While a virtual location is on, iOS hands every app the simulated position, so the
     /// simulation is paused, a real fix is taken (fixes flagged `isSimulatedBySoftware` are
     /// rejected), and the previous virtual location is restored afterwards.
-    func saveCurrentLocation(session: SpoofSession, pairing: PairingStore) async {
-        guard !isSavingSpot, !isConnecting else { return }
-        isSavingSpot = true
-        defer { isSavingSpot = false }
+    func readRealLocation(session: SpoofSession, pairing: PairingStore) async -> CLLocation? {
+        guard !isReadingLocation, !isConnecting else { return nil }
+        isReadingLocation = true
+        defer { isReadingLocation = false }
 
         let resumeTarget = session.isSpoofing ? currentTarget(simulated: session.simulated) : nil
         let resumeCoordinate = session.isSpoofing ? session.simulated : nil
@@ -191,39 +185,37 @@ final class ConnectStore: ObservableObject {
             session.stop(pairing: pairing)
             if session.isSpoofing {
                 notice = "Couldn't pause the virtual location to read your real position. Try again."
-                return
+                return nil
             }
             // Give locationd a moment to fall back to the real GPS.
             try? await Task.sleep(nanoseconds: 1_500_000_000)
         }
 
+        var fix: CLLocation?
         do {
-            let fix = try await realLocation.currentRealLocation(timeout: 25)
-            let spot = SavedSpot(
-                latitude: fix.coordinate.latitude,
-                longitude: fix.coordinate.longitude,
-                accuracy: fix.horizontalAccuracy,
-                savedAt: Date()
-            )
-            savedSpot = spot
-            Self.encode(spot, key: Keys.savedSpot)
-            session.addFavorite(name: "My saved spot", coordinate: spot.coordinate)
-            notice = "Saved your current location (accurate to about \(Int(spot.accuracy.rounded())) m)."
+            fix = try await realLocation.currentRealLocation(timeout: 25)
         } catch {
             notice = error.localizedDescription
         }
 
-        // Put the virtual location back where it was before saving.
+        // Put the virtual location back where it was before reading.
         if let resumeTarget {
             go(to: resumeTarget, session: session, pairing: pairing, then: nil)
         } else if let resumeCoordinate {
             session.teleport(to: resumeCoordinate, pairing: pairing)
         }
+        return fix
     }
 
-    func forgetSavedSpot() {
-        savedSpot = nil
-        UserDefaults.standard.removeObject(forKey: Keys.savedSpot)
+    /// A short, human name for a coordinate ("Kossuth Lajos tér 1, Budapest"), or nil offline.
+    static func suggestedName(for coordinate: CLLocationCoordinate2D) async -> String? {
+        let location = CLLocation(latitude: coordinate.latitude, longitude: coordinate.longitude)
+        guard let placemark = try? await CLGeocoder().reverseGeocodeLocation(location).first else { return nil }
+        var parts: [String] = []
+        for part in [placemark.name, placemark.locality, placemark.country] {
+            if let part, !part.isEmpty, !parts.contains(part) { parts.append(part) }
+        }
+        return parts.isEmpty ? nil : parts.prefix(2).joined(separator: ", ")
     }
 
     // MARK: - Helpers
