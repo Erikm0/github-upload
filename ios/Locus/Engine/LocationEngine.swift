@@ -12,6 +12,10 @@ enum LocationEngineError: LocalizedError {
     case notActive
 
     var errorDescription: String? {
+        (baseDescription ?? "") + LocationEngine.failureDetailSuffix
+    }
+
+    private var baseDescription: String? {
         switch self {
         case .invalidIP: return "Tunnel IP is invalid. Check Settings → Tunnel IP (usually 10.7.0.1)."
         case .pairingRead: return "Could not read the RPPairing file. Generate one with idevice_pair in RPPairing mode."
@@ -57,6 +61,22 @@ enum LocationEngine {
     private static let locationClear: Int32 = 12
 
     static var isSessionActive: Bool { locationSimulation != nil }
+
+    /// The underlying idevice error of the last failed step ("tunnel: <message> (code x/y)"),
+    /// shown with the error so a failure can be diagnosed remotely. Nil after a success.
+    private(set) static var lastFailureDetail: String?
+
+    static var failureDetailSuffix: String {
+        lastFailureDetail.map { "\n\nDetails: \($0)" } ?? ""
+    }
+
+    /// Records the idevice error (code, sub-code, message) for `step`, then frees it.
+    private static func record(_ error: UnsafeMutablePointer<IdeviceFfiError>, step: String) {
+        let raw = error.pointee
+        let message = raw.message.map { String(cString: $0) } ?? "no message"
+        lastFailureDetail = "\(step): \(message) (code \(raw.code)/\(raw.sub_code))"
+        idevice_error_free(error)
+    }
 
     static func set(latitude: Double, longitude: Double, pairingPath: String, deviceIP: String) -> Result<Void, LocationEngineError> {
         var result: Result<Void, LocationEngineError> = .failure(.locationSet)
@@ -113,7 +133,7 @@ enum LocationEngine {
 
         var pairingHandle: OpaquePointer?
         if let pairingError = pairingPath.withCString({ rp_pairing_file_read($0, &pairingHandle) }) {
-            idevice_error_free(pairingError)
+            record(pairingError, step: "pairing file")
             return pairingRead
         }
         guard let pairingHandle else { return pairingRead }
@@ -134,19 +154,19 @@ enum LocationEngine {
             }
         }
         if let providerError {
-            idevice_error_free(providerError)
+            record(providerError, step: "tunnel to \(deviceIP):49152")
             cleanup()
             return tunnelCreate
         }
 
         if let remoteServerError = remote_server_connect_rsd(adapter, handshake, &remoteServer) {
-            idevice_error_free(remoteServerError)
+            record(remoteServerError, step: "RemoteXPC")
             cleanup()
             return remoteServerCode
         }
 
         if let simError = location_simulation_new(remoteServer, &locationSimulation) {
-            idevice_error_free(simError)
+            record(simError, step: "location simulation service")
             cleanup()
             return simulationCreate
         }
@@ -154,10 +174,11 @@ enum LocationEngine {
         remoteServer = nil
 
         if let setError = location_simulation_set(locationSimulation, latitude, longitude) {
-            idevice_error_free(setError)
+            record(setError, step: "set location")
             cleanup()
             return locationSet
         }
+        lastFailureDetail = nil
         return ok
     }
 

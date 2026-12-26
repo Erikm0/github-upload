@@ -15,6 +15,8 @@ struct ConnectView: View {
     @State private var expanded: Set<String> = []
     @State private var showSettings = false
     @State private var showTunnelSetup = false
+    @State private var tunnelAutoRun = false
+    @StateObject private var wifi = WiFiStatus()
     @State private var showPicker = false
     @State private var pickerStart: CLLocationCoordinate2D?
     @State private var renaming: SavedPlace?
@@ -48,7 +50,10 @@ struct ConnectView: View {
         NavigationStack {
             List {
                 Section {
-                    StatusCard(camera: $camera, isBusy: isBusy)
+                    StatusCard(camera: $camera, isBusy: isBusy, onWiFi: wifi.onWiFi) {
+                        tunnelAutoRun = true
+                        showTunnelSetup = true
+                    }
                         .listRowInsets(EdgeInsets())
                         .listRowBackground(Color.clear)
                 }
@@ -143,7 +148,7 @@ struct ConnectView: View {
                 SettingsView()
             }
             .sheet(isPresented: $showTunnelSetup, onDismiss: refreshTunnel) {
-                TunnelSetupSheet()
+                TunnelSetupSheet(autoRun: tunnelAutoRun)
             }
             .sheet(isPresented: $showPicker) {
                 LocationPickerView(start: pickerStart)
@@ -190,8 +195,19 @@ struct ConnectView: View {
 
     @ViewBuilder
     private var setupSection: some View {
-        if !pairing.hasPairingFile || !vpnConnected {
+        if !pairing.hasPairingFile || !vpnConnected || (!wifi.onWiFi && !session.isSpoofing) {
             Section {
+                if !wifi.onWiFi && !session.isSpoofing {
+                    SetupRow(
+                        icon: "wifi.exclamationmark",
+                        title: "Connect to Wi‑Fi",
+                        detail: "You're on mobile data. The first connection needs Wi‑Fi; once the virtual location is on, mobile data is fine.",
+                        action: "Check"
+                    ) {
+                        tunnelAutoRun = true
+                        showTunnelSetup = true
+                    }
+                }
                 if !pairing.hasPairingFile {
                     SetupRow(
                         icon: "key.fill",
@@ -206,7 +222,10 @@ struct ConnectView: View {
                         title: "Turn on the local tunnel",
                         detail: "LocSim reaches iOS's location service through a local tunnel app (Clash Mi, free). It doesn't change your IP and nothing leaves your phone.",
                         action: "Set up"
-                    ) { showTunnelSetup = true }
+                    ) {
+                        tunnelAutoRun = false
+                        showTunnelSetup = true
+                    }
                 }
             } header: {
                 Text("Setup")
@@ -495,8 +514,13 @@ private struct StatusCard: View {
     @EnvironmentObject private var store: ConnectStore
     @Binding var camera: MapCameraPosition
     let isBusy: Bool
+    let onWiFi: Bool
+    /// Opens the tunnel setup with the connection check running.
+    let onDiagnose: () -> Void
 
     private var target: ConnectTarget? { store.currentTarget(simulated: session.simulated) }
+
+    private var hasProblem: Bool { session.lastError != nil || session.status.isDropped }
 
     private var stateColor: Color {
         if store.isConnecting { return LocusTheme.statusWarn }
@@ -593,6 +617,21 @@ private struct StatusCard: View {
                         .font(.caption)
                         .foregroundStyle(LocusTheme.statusBad)
                         .multilineTextAlignment(.center)
+                }
+
+                if hasProblem {
+                    if !onWiFi && !session.isSpoofing {
+                        Label("You're on mobile data. Connect to Wi‑Fi, then try again.", systemImage: "wifi.exclamationmark")
+                            .font(.caption.weight(.semibold))
+                            .foregroundStyle(LocusTheme.statusWarn)
+                    }
+                    Button {
+                        onDiagnose()
+                    } label: {
+                        Label("Check connection", systemImage: "stethoscope")
+                            .font(.subheadline.weight(.semibold))
+                    }
+                    .buttonStyle(.bordered)
                 }
 
                 if session.isSpoofing {

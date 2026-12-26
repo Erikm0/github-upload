@@ -4,8 +4,15 @@ import SwiftUI
 /// Step-by-step setup of the local loopback tunnel (Clash Mi + loopback profile).
 /// Used inside a NavigationStack (Settings) or wrapped by `TunnelSetupSheet`.
 struct TunnelSetupView: View {
-    @Environment(\.scenePhase) private var scenePhase
+    /// Run the connection check as soon as the screen opens (used after a failed connect).
+    var autoRun = false
 
+    @Environment(\.scenePhase) private var scenePhase
+    @EnvironmentObject private var pairing: PairingStore
+
+    @State private var checks: [TunnelCheck] = []
+    @State private var checking = false
+    @State private var reportCopied = false
     @State private var hasClashMi = LoopbackTunnel.hasClashMi
     @State private var hasLocalDevVPN = LoopbackTunnel.hasLocalDevVPN
     @State private var connected = LoopbackTunnel.isConnected
@@ -34,6 +41,47 @@ struct TunnelSetupView: View {
                 .padding(.vertical, 4)
             } footer: {
                 Text("This tunnel only sends traffic for \(TunnelConfig.targetIP) back into this iPhone, so LocSim can talk to the phone's own developer services. It does not change your IP address, and other traffic goes out directly as usual.")
+            }
+
+            Section {
+                Button {
+                    runCheck()
+                } label: {
+                    HStack {
+                        Label(checking ? "Checking…" : "Run check", systemImage: "stethoscope")
+                        if checking {
+                            Spacer()
+                            ProgressView()
+                        }
+                    }
+                }
+                .disabled(checking)
+                ForEach(checks) { check in
+                    HStack(alignment: .top, spacing: 10) {
+                        Image(systemName: check.ok ? "checkmark.circle.fill" : "xmark.circle.fill")
+                            .foregroundStyle(check.ok ? LocusTheme.statusGood : LocusTheme.statusBad)
+                        VStack(alignment: .leading, spacing: 2) {
+                            Text(check.title)
+                                .font(.subheadline.weight(.semibold))
+                            Text(check.detail)
+                                .font(.caption)
+                                .foregroundStyle(.secondary)
+                        }
+                    }
+                    .padding(.vertical, 2)
+                }
+                if !checks.isEmpty {
+                    Button {
+                        UIPasteboard.general.string = TunnelDiagnostics.reportText(checks)
+                        reportCopied = true
+                    } label: {
+                        Label(reportCopied ? "Report copied" : "Copy report", systemImage: reportCopied ? "checkmark" : "doc.on.doc")
+                    }
+                }
+            } header: {
+                Text("Check connection")
+            } footer: {
+                Text("If connecting fails, run this: it shows which step is missing. The first red line is the one to fix.")
             }
 
             if hasLocalDevVPN {
@@ -102,7 +150,10 @@ struct TunnelSetupView: View {
         }
         .navigationTitle("Local tunnel")
         .navigationBarTitleDisplayMode(.inline)
-        .onAppear(perform: refresh)
+        .onAppear {
+            refresh()
+            if autoRun, checks.isEmpty { runCheck() }
+        }
         .onChange(of: scenePhase) { _, phase in
             if phase == .active { refresh() }
         }
@@ -146,15 +197,27 @@ struct TunnelSetupView: View {
         hasLocalDevVPN = LoopbackTunnel.hasLocalDevVPN
         connected = LoopbackTunnel.isConnected
     }
+
+    private func runCheck() {
+        guard !checking else { return }
+        checking = true
+        reportCopied = false
+        Task {
+            checks = await TunnelDiagnostics.run(hasPairingFile: pairing.hasPairingFile)
+            checking = false
+            refresh()
+        }
+    }
 }
 
 /// `TunnelSetupView` presented modally, with its own navigation bar and Done button.
 struct TunnelSetupSheet: View {
+    var autoRun = false
     @Environment(\.dismiss) private var dismiss
 
     var body: some View {
         NavigationStack {
-            TunnelSetupView()
+            TunnelSetupView(autoRun: autoRun)
                 .toolbar {
                     ToolbarItem(placement: .confirmationAction) {
                         Button("Done") { dismiss() }
